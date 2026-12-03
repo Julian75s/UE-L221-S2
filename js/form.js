@@ -3,9 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
     //on va cibler la zone où on va vouloir mettre la vidéo et les boutons
 	const zoneVideo = document.getElementById("video");
 
-	//cible le formulaire
-    const formulaireInscription = document.querySelector(".inscription-formulaire");
-
 	// Crée un bouton permettant de découvrir l'événement
 	const boutonDecouvrir = document.createElement("button");
 	boutonDecouvrir.type = "button";
@@ -21,30 +18,25 @@ document.addEventListener("DOMContentLoaded", () => {
 		// Masque le bouton Découvrir
 		boutonDecouvrir.hidden = true;
 
-		// Crée un bouton permettant de s'inscrire à l'événement
-		const boutonInscription = document.createElement("button");
-		boutonInscription.type = "button";
-		boutonInscription.textContent = "M’inscrire";
-		boutonInscription.className = "bouton-video";
+		// Crée un bouton permettant de masquer la vidéo
+		const boutonMasquer = document.createElement("button");
+		boutonMasquer.type = "button";
+		boutonMasquer.textContent = "Masquer la vidéo";
+		boutonMasquer.className = "bouton-video";
 
-		// Lors du clic sur le bouton d'inscription
-		boutonInscription.addEventListener("click", () => {
+		// Lors du clic sur le bouton Masquer la vidéo
+		boutonMasquer.addEventListener("click", () => {
 
 			// Arrête la lecture et supprime la vidéo du DOM
 			videoForet.pause();
 			videoForet.remove();
 			
-			// Supprime le bouton d'inscription
-			boutonInscription.remove();
+			// Supprime le bouton Masquer la vidéo
+			boutonMasquer.remove();
 
 			// Réaffiche le bouton Découvrir
 			boutonDecouvrir.hidden = false;
 
-			// Fait défiler la page jusqu'au formulaire
-			formulaireInscription.scrollIntoView({
-				behavior: "smooth",			//le scroll a un effet "smooth" moins aggressif
-				block: "start"				// le scroll va défiler jusqu'en haut du formulaire
-			});
 		});
 
 		//créer une balise <video> avec les parametres de notre vidéo
@@ -58,13 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		zoneVideo.appendChild(videoForet);		//insere l'objet vidéo créé avec les paramettres dans la zone voulue.
 
 		//insere l'objet bouton créé avec les paramettres dans la zone voulue.
-		zoneVideo.appendChild(boutonInscription);
-
-		// fait défiler lors du clic pour bien voir la vidéo si on est mal positionné
-		document.getElementById("inscription-evenements").scrollIntoView({
-			behavior: "smooth",			//le scroll a un effet "smooth" moins aggressif
-			block: "start"				// le scroll va défiler jusqu'en haut du formulaire
-		});
+		zoneVideo.appendChild(boutonMasquer);
 
 	});
 });
+

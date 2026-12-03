@@ -224,8 +224,8 @@ body.mode-sombre .form_UE_L221 {
 }
 
 #video video {                  /* cible uniquement l'objet vidéo créé par le js */
-    display: block;             /* la vidéo occupe sa propre ligne (le bouton passe en dessous) */
-    margin: 0 auto 20px;        /* centre la vidéo et ajoute 20 px sous elle */
+    display: block;              
+    margin: 0;         /* supprime les marges autour de la vidéo */
     max-width: 100%;            /* évite que la vidéo dépasse sur petit écran */
     border-radius: 12px;        /* Arrondit les coins de la vidéo */
     box-shadow: 0 6px 16px rgba(13, 40, 24, 0.2);           /* Ajoute une ombre legere à la video */
@@ -269,4 +269,120 @@ body.mode-sombre .form_UE_L221 {
 
 .bouton-video:active {                              /* effet de bouton "enfoncé" lors du clic */
     transform: translateY(0);
+}
+
+/* Bloc vidéo séparé et aligné avec les encadrés du formulaire */
+/* ---------------------------------------------------------- */
+
+.form_UE_L221 .inscription-formulaire {
+    overflow-anchor: none;
+}
+
+.presentation-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 18px;
+    border: 1px solid var(--bord-form);
+    border-radius: 12px;
+    background: var(--fond-champ);
+}
+
+.presentation-video-texte h3 {
+    margin-bottom: 10px;
+    color: var(--texte-form);
+    font-size: 1.25rem;
+}
+
+.presentation-video-texte p {
+    line-height: 1.6;
+}
+
+#video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    height: 230px;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(rgba(13, 40, 24, 0.78), rgba(13, 40, 24, 0.94)),
+                url("../img/foret-famille.webp") center / cover;
+    text-align: center;
+}
+
+#video video {
+    display: block;
+    width: min(100%, 280px);
+    height: auto;
+    max-height: 145px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    animation: apparition-video 0.4s ease;
+}
+
+#video .bouton-video {
+    width: 100%;
+    max-width: 280px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 14px;
+    background: #F0FFF1;
+    color: #0D2818;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+    .presentation-video {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #video {
+        max-width: 360px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .presentation-video {
+        padding: 12px;
+    }
+}
+
+@keyframes apparition-video {   /* fait apparaitre la vidéo avec une fondue rapide */
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);        /* commence invisible et légèrement plus bas */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);           /* arrive à sa position normale */
+    }
+}
+
+.bouton-video {
+    min-height: 56px;
+    max-width: 100%;
+    margin-bottom: 24px;
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 12px;                            /* arrondi les bords du bouton */
+    background: #315b3c;                            /* bouton de couleur vert */
+    color: white;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;                                /* Affiche une main au survol du bouton */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;    /* Lors du survol ou du clic, anime le déplacement, l'ombre et la luminosité du bouton pendant 0,2 seconde pour rendre les effets plus fluides */
 }
