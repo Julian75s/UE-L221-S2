@@ -30,6 +30,7 @@ body > header {
     background-color: #4a3725;
     color: white;
     padding: 10px 40px;
+    line-height: 1.2;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -39,9 +40,8 @@ body > header {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* Menu burger : la navigation est cachée au départ, jQuery l'ouvre au clic */
+/* Menu burger : Bootstrap ouvre et ferme le menu au clic */
 body > header nav {
-    display: none; /* menu caché au chargement de la page */
     width: 100%; /* le menu ouvert prend toute la largeur du header */
     order: 1; /* le menu passe après les boutons : ils restent en haut à droite */
 }
@@ -52,6 +52,10 @@ body > header ul {
     gap: 15px;
     list-style-type: none; /* enlève le style "liste à puce" */
     padding: 15px 0; /* un peu d'air au-dessus et en dessous des liens */
+}
+
+.identite-site p {
+    margin: 0;
 }
 
 .titre-du-site {
@@ -67,7 +71,7 @@ body > header a {
 /* Main */
 
 /* Accueil : pas de bloc blanc, on laisse le fond vert du body apparaître */
-.conteneur {
+.conteneur.container {
     background-color: transparent;
 }
 
@@ -80,6 +84,10 @@ body > header a {
     text-align: center;
     padding: 0.75rem 3rem;
     font-weight: 600;
+}
+
+.banniere-sortie p {
+    margin: 0;
 }
 
 .banniere-sortie a {
@@ -99,19 +107,15 @@ body > header a {
     cursor: pointer;
 }
 
-main {
+main, main.container {
     max-width: 1000px; /*contenu de la page ne dépassera pas 1000 px de large*/
     margin: 0 auto; /*pas de marge en haut ni en bas ; marges gauches et droites se partagent l'espace restant donc centre bloc*/
     padding: 50px 20px;  /*ajout un peu de marges intérieures */
     background-color: white;
 }
 
-/* Hero : le texte d'introduction à gauche, une image à droite */
+/* Hero : Bootstrap place le texte et le cube dans deux colonnes */
 .introduction {
-    display: flex;
-    align-items: center; /* texte et image centrés verticalement */
-    flex-wrap: wrap; /* sur petit écran, l'image passe sous le texte */
-    gap: 40px;
     margin-bottom: 3rem; /* espace avant la grille d'articles */
 }
 
@@ -155,7 +159,7 @@ h1{
 .articles {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem; /* espace sous le titre et entre les cartes */
+    row-gap: 1.5rem; /* espace sous le titre et entre les cartes */
     margin-bottom: 3rem; /* espace entre deux sections */
 }
 
@@ -186,8 +190,6 @@ h1{
     border-radius: 12px;
     overflow: hidden; /*Dépassement du coin de l'image est masqué*/
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    flex-grow: 1;      /* la carte s'étire pour remplir sa ligne */
-    flex-basis: 100%; /* couverture de toute la largeur de la page */
 }
 
 .carte-article img {
@@ -424,6 +426,7 @@ footer a {
 
 .colonne-footer ul {
     list-style-type: none; /* enlève les puces */
+    padding-left: 0; /* les titres et les liens sont alignés */
 }
 
 .colonne-footer li {

@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <!-- CDN Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
    rel="stylesheet"
-   integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+   integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
    crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/custom_L221.css">
@@ -27,8 +27,8 @@
                     </p>
                     <p class="sous-titre-du-site">Explorer, apprendre et se débrouiller en forêt</p>
                 </div>
-                <nav class="col-12" aria-label="Navigation principale">
-                    <ul class="navigation-principale">
+                <nav class="col-12 collapse navbar-collapse flex-grow-0" id="navigation-principale" aria-label="Navigation principale">
+                    <ul class="navigation-principale navbar-nav">
                         <li>
                             <a href="index.html">Accueil</a>
                         </li>
@@ -55,6 +55,11 @@
                     <button
                         type="button"
                         id="boutonBurger"
+                        class="navbar-toggler"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navigation-principale"
+                        aria-controls="navigation-principale"
+                        aria-expanded="false"
                         aria-label="Ouvrir ou fermer le menu">
                         ☰
                     </button>
@@ -62,14 +67,16 @@
             </div>
         </div>
     </header>
-    <main>
-        <section class="page-article">
+    <main class="container">
+        <div class="row justify-content-center">
+            <section class="page-article col-12 col-lg-8">
             <h1>Page Admin</h1>
             <p>Bienvenue sur la Bêta de notre page d'administration.</p>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        </section>
+            </section>
+        </div>
     </main>
     <section class="newsletter">
         <h2>Restons en contact !</h2>
@@ -82,7 +89,7 @@
     <footer>
         <p class="nom-site-footer">Sylva Family</p>
         <div class="colonnes-footer row g-0">
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Derniers articles</h3>
                 <ul>
                     <li>
@@ -102,7 +109,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Liens utiles</h3>
                 <ul>
                     <li>
@@ -119,7 +126,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Nos réseaux sociaux</h3>
                 <ul>
                     <li>
@@ -148,6 +155,8 @@
         </p>
     </footer>
     <!-- Chargement des scripts et des bibliothèques -->
+    <!-- CDN Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="js/jquery.js"></script>
     <script src="js/script.js"></script>
 </body>

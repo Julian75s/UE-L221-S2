@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <!-- CDN Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
    rel="stylesheet"
-   integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+   integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
    crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/custom_L221.css">
@@ -27,8 +27,8 @@
                     </p>
                     <p class="sous-titre-du-site">Explorer, apprendre et se débrouiller en forêt</p>
                 </div>
-                <nav class="col-12" aria-label="Navigation principale">
-                    <ul class="navigation-principale">
+                <nav class="col-12 collapse navbar-collapse flex-grow-0" id="navigation-principale" aria-label="Navigation principale">
+                    <ul class="navigation-principale navbar-nav">
                         <li>
                             <a href="index.html">Accueil</a>
                         </li>
@@ -55,6 +55,11 @@
                     <button
                         type="button"
                         id="boutonBurger"
+                        class="navbar-toggler"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navigation-principale"
+                        aria-controls="navigation-principale"
+                        aria-expanded="false"
                         aria-label="Ouvrir ou fermer le menu">
                         ☰
                     </button>
@@ -62,25 +67,27 @@
             </div>
         </div>
     </header>
-    <main class="page-connexion">
-        <section class="connexion">
+    <main class="page-connexion container">
+        <div class="row justify-content-center">
+            <section class="connexion col-12">
             <h1>Connexion</h1>
             <form action="admin.html" method="GET"> <!-- GET utilisé pour cet exercice de test de login, mais à changer plus tard -->
                 <div>
                     <label for="email">Adresse e-mail :</label>
-                    <input type="email" id="email" name="email" required autocomplete="email">
+                    <input class="form-control" type="email" id="email" name="email" required autocomplete="email">
                 </div>
                 <div>
                     <label for="password">Mot de passe :</label>
-                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                    <input class="form-control" type="password" id="password" name="password" required autocomplete="current-password">
                 </div>
                 <div>
                     <input type="checkbox" id="rester-connecte" name="rester-connecte" value="oui">
                     <label for="rester-connecte">Rester connecté</label>
                 </div>
-                <button type="submit">Se connecter</button>
+                <button class="btn" type="submit">Se connecter</button>
             </form>
-        </section>
+            </section>
+        </div>
     </main>
     <section class="newsletter">
         <h2>Restons en contact !</h2>
@@ -93,7 +100,7 @@
     <footer>
         <p class="nom-site-footer">Sylva Family</p>
         <div class="colonnes-footer row g-0">
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Derniers articles</h3>
                 <ul>
                     <li>
@@ -113,7 +120,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Liens utiles</h3>
                 <ul>
                     <li>
@@ -130,7 +137,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="colonne-footer col-12 md:col-auto">
+            <div class="colonne-footer col-12 col-md">
                 <h3>Nos réseaux sociaux</h3>
                 <ul>
                     <li>
@@ -159,6 +166,8 @@
         </p>
     </footer>
     <!-- Chargement des scripts et des bibliothèques -->
+    <!-- CDN Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="js/jquery.js"></script>
     <script src="js/script.js"></script>
 </body>

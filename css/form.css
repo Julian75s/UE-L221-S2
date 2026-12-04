@@ -84,15 +84,7 @@ body.mode-sombre .form_UE_L221 {
     font-weight: 700;
 }
 
-/* Mise en page sur deux colonnes grâce à CSS grid */
-.form_UE_L221 .inscription-grille {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-.form_UE_L221 .inscription-large {
-    grid-column: 1 / -1;
-}
+/* Mise en page sur deux colonnes grâce à Bootstrap */
 .form_UE_L221 .inscription-champ {
     display: flex;
     flex-direction: column;
@@ -196,9 +188,6 @@ body.mode-sombre .form_UE_L221 {
 @media (max-width: 600px) {
     .form_UE_L221 {
         margin-top: 32px; /* ajoute de l'espace au-dessus de la section sur mobile */
-    }
-    .form_UE_L221 .inscription-grille {
-        grid-template-columns: minmax(0, 1fr);
     }
     .form_UE_L221 fieldset {
         padding: 12px;
